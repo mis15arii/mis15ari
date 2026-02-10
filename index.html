@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Años de Ari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alice&family=Libre+Baskerville:wght@400;700&family=Glacial+Indifference:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #9bc1e5;
+            --secondary: #1a3a7a;
+            --accent: #d4a5e3;
+            --light: #e8f3fc;
+            --dark: #2c3e50;
+            --white: #fffbfe;
+            --gold: #e6c15c;
+            --pink: #f5a8d0;
+            --lavender: #b19cd9;
+            --mint: #a7e9c1;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: linear-gradient(135deg, #fffbfe 0%, #f9f5ff 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-floral {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(155, 193, 229, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(245, 168, 208, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(230, 193, 92, 0.03) 0%, transparent 60%),
+                linear-gradient(135deg, rgba(232, 243, 252, 0.2) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        .decorative-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.1;
+        }
+
+        .line-1 { top: 20%; left: 0; width: 30%; height: 1px; transform: rotate(15deg); }
+        .line-2 { top: 40%; right: 0; width: 25%; height: 1px; transform: rotate(-10deg); }
+        .line-3 { bottom: 30%; left: 10%; width: 20%; height: 1px; transform: rotate(5deg); }
+        .line-4 { bottom: 15%; right: 15%; width: 35%; height: 1px; transform: rotate(-15deg); }
+
+        .floral-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .floral-elements span {
+            position: absolute;
+            font-size: 3.5rem;
+            animation: gentleFloat 25s infinite ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(155, 193, 229, 0.2));
+            user-select: none;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .floral-1 { top: 10%; left: 8%; animation-delay: 0s; color: var(--primary); }
+        .floral-2 { top: 25%; right: 12%; animation-delay: 5s; color: var(--pink); }
+        .floral-3 { bottom: 20%; left: 15%; animation-delay: 10s; color: var(--gold); }
+        .floral-4 { bottom: 30%; right: 10%; animation-delay: 15s; color: var(--lavender); }
+        .floral-5 { top: 60%; left: 85%; animation-delay: 7s; color: var(--mint); font-size: 2.5rem; }
+        .floral-6 { top: 70%; right: 85%; animation-delay: 12s; color: var(--accent); font-size: 2.5rem; }
+
+        @keyframes gentleFloat {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg) scale(1); 
+                opacity: 0.15;
+            }
+            33% { 
+                transform: translate(10px, -15px) rotate(3deg) scale(1.05); 
+                opacity: 0.2;
+            }
+            66% { 
+                transform: translate(-5px, 10px) rotate(-2deg) scale(0.98); 
+                opacity: 0.12;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--pink), transparent);
+            border-radius: 2px;
+        }
+
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.08);
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::before {
+            content: '✦';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--pink);
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        .header h1::after {
+            content: '✦';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--pink);
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        .header .subtitle {
+            font-family: 'Alice', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-style: italic;
+            letter-spacing: 1.5px;
+            margin-top: 1rem;
+            position: relative;
+            display: inline-block;
+            padding: 0 2rem;
+        }
+
+        .header .subtitle::before,
+        .header .subtitle::after {
+            content: '~';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .header .subtitle::before { left: 0; }
+        .header .subtitle::after { right: 0; }
+
+        .countdown-container {
+            background: rgba(255, 251, 254, 0.92);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 3.5rem;
+            margin: 3rem auto;
+            text-align: center;
+            box-shadow: 
+                0 15px 50px rgba(26, 58, 122, 0.12),
+                0 0 0 1px rgba(155, 193, 229, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            max-width: 850px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(155, 193, 229, 0.05) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(245, 168, 208, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .countdown-title {
+            font-family: 'Glacial Indifference', sans-serif;
+            font-size: 2.4rem;
+            color: var(--secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .countdown-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--pink), var(--gold));
+            border-radius: 2px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 130px;
+            position: relative;
+        }
+
+        .countdown-number {
+            font-family: 'Glacial Indifference', sans-serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(232, 243, 252, 0.9));
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 20px rgba(155, 193, 229, 0.25),
+                inset 0 2px 0 rgba(255, 255, 255, 0.9),
+                0 0 0 3px rgba(155, 193, 229, 0.3);
+            margin-bottom: 0.8rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .countdown-number:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 15px 35px rgba(155, 193, 229, 0.35),
+                inset 0 2px 0 rgba(255, 255, 255, 0.9),
+                0 0 0 3px var(--pink);
+        }
+
+        .countdown-number::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(245, 168, 208, 0.15), transparent);
+            transform: translateX(-100%);
+            animation: gentleShine 4s infinite;
+        }
+
+        .countdown-label {
+            font-family: 'Alice', serif;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            position: relative;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(155, 193, 229, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(155, 193, 229, 0.2);
+        }
+
+        @keyframes gentleShine {
+            100% { transform: translateX(100%); }
+        }
+
+        .current-time {
+            text-align: center;
+            color: var(--secondary);
+            font-family: 'Alice', serif;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            opacity: 0.8;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            border: 1px solid rgba(155, 193, 229, 0.3);
+        }
+
+        .photo-section {
+            width: 100%;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(255, 251, 254, 0.9);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 
+                0 25px 60px rgba(26, 58, 122, 0.18),
+                0 0 0 1px rgba(155, 193, 229, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-8px);
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 40%, rgba(155, 193, 229, 0.08) 100%);
+            pointer-events: none;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(230, 193, 92, 0.2);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 550px;
+            background: linear-gradient(45deg, rgba(232, 243, 252, 0.8), rgba(255, 255, 255, 0.9));
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px dashed rgba(155, 193, 229, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .photo-container:hover {
+            border-color: var(--pink);
+            background: linear-gradient(45deg, rgba(232, 243, 252, 0.9), rgba(255, 255, 255, 1));
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .photo-container:hover img {
+            transform: scale(1.03);
+        }
+
+        .photo-caption {
+            margin-top: 1.5rem;
+            color: var(--primary);
+            font-family: 'Alice', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            position: relative;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+        }
+
+        .photo-caption::before,
+        .photo-caption::after {
+            content: '✧';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .photo-caption::before { left: 0; }
+        .photo-caption::after { right: 0; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .info-card {
+            background: rgba(255, 251, 254, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 40px rgba(26, 58, 122, 0.1),
+                0 0 0 1px rgba(155, 193, 229, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 50px rgba(26, 58, 122, 0.15),
+                0 0 0 1px rgba(155, 193, 229, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--pink), var(--gold));
+        }
+
+        .info-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, transparent, rgba(245, 168, 208, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(155, 193, 229, 0.25);
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .info-label {
+            font-family: 'Glacial Indifference', sans-serif;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-value {
+            font-family: 'Alice', serif;
+            color: var(--dark);
+            font-size: 1.5rem;
+            line-height: 1.5;
+            padding-left: 0.5rem;
+        }
+
+        .date-highlight {
+            color: var(--pink);
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background: linear-gradient(135deg, rgba(245, 168, 208, 0.1), rgba(230, 193, 92, 0.1));
+            border-radius: 4px;
+        }
+
+        .form-container {
+            background: rgba(255, 251, 254, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 3.5rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+            box-shadow: 
+                0 20px 50px rgba(26, 58, 122, 0.12),
+                0 0 0 1px rgba(155, 193, 229, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--pink), var(--gold), var(--lavender));
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--pink));
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-family: 'Glacial Indifference', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .form-group label::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--pink);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 18px 24px;
+            border: 2px solid rgba(155, 193, 229, 0.4);
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-family: 'Alice', serif;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.4s ease;
+            color: var(--dark);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(155, 193, 229, 0.2);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(26, 58, 122, 0.4);
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #7aa6d6);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-family: 'Glacial Indifference', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(155, 193, 229, 0.4);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Alice', serif;
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success {
+            background: linear-gradient(135deg, rgba(240, 255, 244, 0.9), rgba(230, 255, 237, 0.9));
+            color: #2a6e3a;
+            border-color: rgba(198, 246, 213, 0.6);
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.15);
+        }
+
+        .error {
+            background: linear-gradient(135deg, rgba(255, 245, 245, 0.9), rgba(255, 230, 230, 0.9));
+            color: #b53a3a;
+            border-color: rgba(254, 215, 215, 0.6);
+            box-shadow: 0 10px 30px rgba(245, 101, 101, 0.15);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            position: relative;
+            color: var(--secondary);
+            font-family: 'Alice', serif;
+            font-size: 1.1rem;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--pink), transparent);
+            border-radius: 2px;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hashtag {
+            font-family: 'Glacial Indifference', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: rgba(155, 193, 229, 0.1);
+            border-radius: 50px;
+            border: 2px solid rgba(155, 193, 229, 0.3);
+        }
+
+        .music-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: rgba(255, 251, 254, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 12px 25px;
+            box-shadow: 
+                0 15px 40px rgba(26, 58, 122, 0.2),
+                0 0 0 1px rgba(155, 193, 229, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .music-controls:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(26, 58, 122, 0.25),
+                0 0 0 1px rgba(155, 193, 229, 0.4);
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, var(--primary), #7aa6d6);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .music-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .music-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .music-label {
+            font-family: 'Glacial Indifference', sans-serif;
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-right: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 4rem;
+            }
+            
+            .header h1::before,
+            .header h1::after {
+                display: none;
+            }
+            
+            .header .subtitle {
+                font-size: 1.3rem;
+                padding: 0 1rem;
+            }
+            
+            .countdown-title {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            
+            .countdown-number {
+                font-size: 3.2rem;
+                padding: 1.5rem;
+            }
+            
+            .countdown {
+                gap: 1.5rem;
+            }
+            
+            .photo-container {
+                height: 400px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .info-card, .form-container {
+                padding: 2.5rem;
+            }
+            
+            .form-title {
+                font-size: 2.5rem;
+            }
+            
+            .floral-elements span {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 110px;
+            }
+            
+            .music-controls {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 3rem;
+            }
+            
+            .countdown-number {
+                font-size: 2.8rem;
+                padding: 1.2rem;
+            }
+            
+            .photo-container {
+                height: 300px;
+            }
+            
+            .countdown-item {
+                min-width: 90px;
+            }
+            
+            .floral-elements span {
+                font-size: 2rem;
+            }
+            
+            .info-card, .form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo floral -->
+    <div class="bg-floral"></div>
+    
+    <!-- Líneas decorativas -->
+    <div class="decorative-lines">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="line line-3"></div>
+        <div class="line line-4"></div>
+    </div>
+    
+    <!-- Elementos florales sutiles -->
+    <div class="floral-elements">
+        <span class="floral-1">✿</span>
+        <span class="floral-2">❀</span>
+        <span class="floral-3">✧</span>
+        <span class="floral-4">✦</span>
+        <span class="floral-5">◈</span>
+        <span class="floral-6">◇</span>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>15 Años de Ari</h1>
+            <div class="subtitle">Una celebración especial para un momento único</div>
+        </header>
+
+        <!-- Temporizador -->
+        <div class="countdown-container">
+            <h2 class="countdown-title">Faltan para la celebración</h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+            <div class="current-time" id="currentTime"></div>
+        </div>
+
+        <!-- Sección de la foto -->
+        <section class="photo-section">
+            <div class="photo-frame">
+                <div class="photo-container" id="photoContainer">
+                    <!-- FOTO LOCAL: foto-ari.jpg -->
+                    <img id="mainPhoto" src="foto-ari.jpg" alt="Ari - 15 Años" onerror="handlePhotoError(this)">
+                </div>
+                <p class="photo-caption">Un momento especial para recordar siempre</p>
+            </div>
+        </section>
+
+        <!-- Información del evento -->
+        <section class="info-grid">
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="info-icon">✦</div>
+                    <div class="info-label">Fecha y Hora</div>
+                    <div class="info-value"><span class="date-highlight">7 de Marzo 2026 | 20:30 p.m.</span></div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">✿</div>
+                    <div class="info-label">Ubicación</div>
+                    <div class="info-value">Av. Boulognes Sur Mer 1972</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">❀</div>
+                    <div class="info-label">Vestimenta</div>
+                    <div class="info-value">Elegante Sport</div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="info-icon">✧</div>
+                    <div class="info-label">Confirmación</div>
+                    <div class="info-value">Antes del <span class="date-highlight">5 de marzo 2026</span></div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">✦</div>
+                    <div class="info-label">Regalos</div>
+                    <div class="info-value">Tu presencia es el mejor regalo</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">✿</div>
+                    <div class="info-label">Detalles</div>
+                    <div class="info-value">Ambiente festivo y alegre</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de confirmación -->
+        <section class="form-container">
+            <h2 class="form-title">Confirmar Asistencia</h2>
+            
+            <form id="confirmForm">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" placeholder="Ej: María González" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" placeholder="Ej: 11 1234-5678" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Fecha de confirmación</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Confirmar Asistencia</button>
+            </form>
+            
+            <!-- Mensajes -->
+            <div class="message success" id="successMsg">
+                ✅ Confirmación enviada exitosamente
+            </div>
+            
+            <div class="message error" id="errorMsg">
+                ❌ Error al enviar. Intenta nuevamente.
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Con amor para Ari en sus 15 años</p>
+            <p>Un día especial lleno de momentos inolvidables</p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">Con el cariño de familiares y amigos</p>
+            <div class="hashtag">#Ari15Años</div>
+        </footer>
+    </div>
+
+    <!-- Control de música -->
+    <div class="music-controls">
+        <span class="music-label">Música</span>
+        <button class="music-btn" id="playBtn">▶</button>
+        <button class="music-btn" id="pauseBtn">⏸</button>
+        <button class="music-btn" id="stopBtn">⏹</button>
+        <button class="music-btn" id="volumeUp">🔊</button>
+        <button class="music-btn" id="volumeDown">🔉</button>
+    </div>
+
+    <!-- Audio -->
+    <audio id="music" autoplay loop>
+        <source src="alicia.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script>
+        // ==============================================
+        // CONFIGURACIÓN - CON TU ID DE GOOGLE SHEETS
+        // ==============================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQc2jDlZpW5jYQQiyioxbKyu9OijiiXX90ognm8Ww6g_Dw-1Rg2a2L0st8X4SY5443CQ/exec";
+        const TARGET_DATE = new Date('2026-03-07T20:30:00');
+
+        // ==============================================
+        // ELEMENTOS DOM
+        // ==============================================
+        const music = document.getElementById('music');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const volumeUpBtn = document.getElementById('volumeUp');
+        const volumeDownBtn = document.getElementById('volumeDown');
+        const currentTimeElement = document.getElementById('currentTime');
+
+        // ==============================================
+        // INICIALIZACIÓN
+        // ==============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎉 15 Años de Ari - Inicializando...');
+            console.log('📊 Google Sheets ID:', GOOGLE_SCRIPT_URL);
+            
+            // Fecha actual en formulario
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+            document.getElementById('date').max = today;
+            
+            // Actualizar tiempo actual
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            
+            // Iniciar temporizador
+            startCountdown();
+            
+            // Configurar controles de música
+            setupMusicControls();
+            
+            // Configurar música automática
+            setupAutomaticMusic();
+            
+            // Formatear teléfono
+            document.getElementById('phone').addEventListener('input', formatPhone);
+            
+            // Permitir música después de interacción
+            document.addEventListener('click', function initMusic() {
+                if (music.paused) {
+                    music.play().catch(e => console.log('Música esperando permisos'));
+                }
+                document.removeEventListener('click', initMusic);
+            });
+        });
+
+        // ==============================================
+        // TEMPORIZADOR
+        // ==============================================
+        function startCountdown() {
+            function updateCountdown() {
+                const now = new Date();
+                const distance = TARGET_DATE.getTime() - now.getTime();
+                
+                if (distance < 0) {
+                    document.getElementById('countdown').innerHTML = `
+                        <div style="font-size: 2.2rem; color: var(--pink); padding: 2rem; font-weight: bold;">
+                            ¡La celebración ha comenzado! ✨
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                setTimeout(updateCountdown, 1000);
+            }
+            updateCountdown();
+        }
+
+        // ==============================================
+        // HORA ACTUAL
+        // ==============================================
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            currentTimeElement.textContent = `Hoy es ${now.toLocaleDateString('es-ES', options)}`;
+        }
+
+        // ==============================================
+        // MANEJO DE FOTO
+        // ==============================================
+        function handlePhotoError(img) {
+            console.log('⚠️ Error cargando foto-ari.jpg');
+            img.src = 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            img.alt = 'Foto de celebración - 15 años';
+        }
+
+        // ==============================================
+        // MÚSICA
+        // ==============================================
+        function setupAutomaticMusic() {
+            music.loop = true;
+            music.volume = 0.4;
+            
+            // Intentar reproducir después de 1 segundo
+            setTimeout(() => {
+                music.play().catch(e => {
+                    console.log('🎵 Música lista - Esperando interacción del usuario');
+                });
+            }, 1000);
+        }
+
+        function setupMusicControls() {
+            playBtn.addEventListener('click', () => {
+                music.play().catch(e => console.log('Esperando interacción'));
+            });
+            
+            pauseBtn.addEventListener('click', () => {
+                music.pause();
+            });
+            
+            stopBtn.addEventListener('click', () => {
+                music.pause();
+                music.currentTime = 0;
+            });
+            
+            volumeUpBtn.addEventListener('click', () => {
+                if (music.volume < 1) {
+                    music.volume = Math.min(1, music.volume + 0.1);
+                }
+            });
+            
+            volumeDownBtn.addEventListener('click', () => {
+                if (music.volume > 0) {
+                    music.volume = Math.max(0, music.volume - 0.1);
+                }
+            });
+        }
+
+        // ==============================================
+        // FORMULARIO - CONEXIÓN DIRECTA A GOOGLE SHEETS
+        // ==============================================
+        document.getElementById('confirmForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const successMsg = document.getElementById('successMsg');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            // Ocultar mensajes previos
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            // Deshabilitar botón
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+            
+            // Obtener datos
+            const nombre = document.getElementById('name').value.trim();
+            const telefono = document.getElementById('phone').value.trim();
+            const fecha = document.getElementById('date').value;
+            
+            // Validar
+            if (!nombre || !telefono || !fecha) {
+                errorMsg.textContent = '❌ Por favor, completa todos los campos';
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirmar Asistencia';
+                return;
+            }
+            
+            console.log('📤 Enviando datos a Google Sheets:', { nombre, telefono, fecha });
+            
+            try {
+                // Crear URL con parámetros
+                const url = `${GOOGLE_SCRIPT_URL}?nombre=${encodeURIComponent(nombre)}&telefono=${encodeURIComponent(telefono)}&fecha=${encodeURIComponent(fecha)}&timestamp=${encodeURIComponent(new Date().toISOString())}`;
+                
+                console.log('🔗 URL de envío:', url);
+                
+                // Enviar datos usando GET (más compatible)
+                const response = await fetch(url);
+                
+                // Intentar leer la respuesta como JSON
+                let result;
+                try {
+                    result = await response.json();
+                } catch (jsonError) {
+                    // Si no es JSON, asumir éxito
+                    console.log('✅ Respuesta recibida (no JSON), asumiendo éxito');
+                    result = { success: true };
+                }
+                
+                if (response.ok || result.success) {
+                    // ÉXITO
+                    successMsg.style.display = 'block';
+                    successMsg.textContent = '✅ Confirmación enviada exitosamente';
+                    
+                    // Limpiar formulario
+                    document.getElementById('name').value = '';
+                    document.getElementById('phone').value = '';
+                    
+                    // Desplazar a mensaje
+                    setTimeout(() => {
+                        successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                    
+                    console.log('✅ Datos guardados en Google Sheets');
+                } else {
+                    // ERROR DEL SERVIDOR
+                    throw new Error(result.error || 'Error del servidor');
+                }
+                
+            } catch (error) {
+                console.error('❌ Error al enviar:', error);
+                
+                // Mostrar error
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ Error al enviar. Los datos se guardaron localmente.';
+                
+                // Guardar localmente por si falla
+                saveLocalBackup(nombre, telefono, fecha);
+                
+                // Desplazar a mensaje de error
+                setTimeout(() => {
+                    errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+            } finally {
+                // Restaurar botón
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirmar Asistencia';
+            }
+        });
+
+        // ==============================================
+        // FUNCIONES AUXILIARES
+        // ==============================================
+        function formatPhone(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value.length <= 2) {
+                    value = value;
+                } else if (value.length <= 6) {
+                    value = `${value.substring(0, 2)} ${value.substring(2)}`;
+                } else {
+                    value = `${value.substring(0, 2)} ${value.substring(2, 6)}-${value.substring(6, 10)}`;
+                }
+            }
+            
+            this.value = value;
+        }
+
+        function saveLocalBackup(nombre, telefono, fecha) {
+            // Guardar en localStorage como respaldo
+            const backups = JSON.parse(localStorage.getItem('confirmacionesBackup') || '[]');
+            backups.push({
+                nombre: nombre,
+                telefono: telefono,
+                fecha: fecha,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem('confirmacionesBackup', JSON.stringify(backups));
+            console.log('📦 Datos guardados localmente como respaldo');
+        }
+
+        // ==============================================
+        // EFECTOS HOVER
+        // ==============================================
+        document.querySelectorAll('.info-card, .form-container, .photo-frame').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // ==============================================
+        // LOG INICIAL
+        // ==============================================
+        console.log('🎂 Evento: 7 de marzo 2026');
+        console.log('📸 Foto: foto-ari.jpg');
+        console.log('🎵 Música: alicia.mp3');
+        console.log('📊 Google Sheets conectado');
+        
+        // Verificar carga de música
+        music.addEventListener('canplaythrough', () => {
+            console.log('✅ Música cargada correctamente');
+        });
+        
+        music.addEventListener('error', () => {
+            console.log('⚠️ Error cargando alicia.mp3');
+        });
+    </script>
+</body>
+</html>
